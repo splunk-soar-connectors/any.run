@@ -244,7 +244,9 @@ class TestConnector:
         res = ret_val.get("result_data", [])[0].get("data")[0]
         assert res.get("verdict") is not None
 
-    def test_delete_submission(self, test_delete_submission: str, test_detonate_file_windows: str) -> None:
+    def test_delete_submission(
+        self, test_delete_submission: str, test_detonate_file_windows: str
+    ) -> None:
         runner = BaseRunner()
         try:
             result = runner._execute_action(json.loads(test_detonate_file_windows))

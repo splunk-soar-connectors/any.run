@@ -25,7 +25,9 @@ def _neutralize_csv_formula(value):
     return value
 
 
-def convert_iocs_to_soar_format(raw_iocs: list[dict], analysis_id: str, container_id: int) -> list[dict]:
+def convert_iocs_to_soar_format(
+    raw_iocs: list[dict], analysis_id: str, container_id: int
+) -> list[dict]:
     """
     Get IoCs from AnyRun sandbox
 
@@ -77,16 +79,22 @@ def save_file(
     elif file_format in ("html", "pcap", "csv"):
         extension = file_format
 
-    filename = f"ANYRUN_REPORT_{analysis_id}_{datetime.now().strftime(f'%Y-%m-%d_%H:%M:%S')!s}.{extension}"
+    filename = (
+        f"ANYRUN_REPORT_{analysis_id}_{datetime.now().strftime(f'%Y-%m-%d_%H:%M:%S')!s}.{extension}"
+    )
     filepath = os.path.join(vault_path, filename)
 
     with open(filepath, "wb" if file_format == "pcap" else "w") as file:
         if file_format == "csv":
             writer = csv.writer(file)
-            writer.writerows([[_neutralize_csv_formula(value) for value in row] for row in file_content])
+            writer.writerows(
+                [[_neutralize_csv_formula(value) for value in row] for row in file_content]
+            )
         else:
             file.write(json.dumps(file_content) if extension == "json" else file_content)
 
-    _, _, vault_id = phantom_rules.vault_add(container=container_id, file_location=filepath, file_name=filename)
+    _, _, vault_id = phantom_rules.vault_add(
+        container=container_id, file_location=filepath, file_name=filename
+    )
 
     return vault_id, filename

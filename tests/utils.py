@@ -17,7 +17,9 @@ import requests
 from anyrun_connector import AnyRunConnector
 
 
-def setup_connector(username: str | None = None, password: str | None = None, session_id: str | None = None) -> tuple[AnyRunConnector, str]:
+def setup_connector(
+    username: str | None = None, password: str | None = None, session_id: str | None = None
+) -> tuple[AnyRunConnector, str]:
     """
     Setup the connector and return the connector and the session id
     """

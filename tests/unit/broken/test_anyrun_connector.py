@@ -113,7 +113,9 @@ class TestBrokenConnector:
 
         assert ret_val is not None
 
-    def test_broken_detonate_url_with_android_os(self, test_broken_detonate_url_with_android_os: str) -> None:
+    def test_broken_detonate_url_with_android_os(
+        self, test_broken_detonate_url_with_android_os: str
+    ) -> None:
         """
         Test the broken detonate_url action with android os
         """
@@ -149,7 +151,9 @@ class TestBrokenConnector:
 
         assert ret_val is not None
 
-    def test_broken_get_intelligence_wrong_query(self, test_broken_get_intelligence_wrong_query: str) -> None:
+    def test_broken_get_intelligence_wrong_query(
+        self, test_broken_get_intelligence_wrong_query: str
+    ) -> None:
         """
         Test the broken get_intelligence action with wrong query
         """

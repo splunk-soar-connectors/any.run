@@ -37,9 +37,13 @@ ACTION_ID_ANYRUN_DELETE_ANALYSIS = "delete_analysis"
 ACTION_ID_ANYRUN_DOWNLOAD_PCAP = "download_pcap"
 # Error messages
 ANYRUN_ERROR_CODE_MSG = "Error code unavailable."
-ANYRUN_ERROR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters."
+ANYRUN_ERROR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters."
+)
 ANYRUN_PARSE_ERROR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters."
-ANYRUN_UNABLE_TO_FETCH_FILE_ERROR = "Unable to retrieve the sample from the vault. Key: {}. Vault ID: {}."
+ANYRUN_UNABLE_TO_FETCH_FILE_ERROR = (
+    "Unable to retrieve the sample from the vault. Key: {}. Vault ID: {}."
+)
 ANYRUN_VAULT_MULTIPLE_FILES_ERROR = "Found multiple files for vault_id {}. Using the first one."
 ANYRUN_VAULT_NO_FILES_ERROR = "No sample found for vault_id {}."
 ANYRUN_SANDBOX_PARAMS_VALIDATION_ERROR = "Error in validating sandbox parameters. {}."
@@ -49,13 +53,19 @@ ANYRUN_DELETE_ANALYSIS_ERROR = "Error deleting analysis: {}. {}."
 # Action specific messages
 ANYRUN_ERROR_TEST_CONNECTIVITY = "Connectivity test failed. {}."
 ANYRUN_SUCCESS_TEST_CONNECTIVITY = "Connectivity test passed."
-ANYRUN_SUCCESS_GET_REPUTATION = "Successfully retrieved reputation via Threat Intelligence Lookup for '{0}'."
-ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY = "Successfully retrieved list of reports for analysis from history '{0}'."
+ANYRUN_SUCCESS_GET_REPUTATION = (
+    "Successfully retrieved reputation via Threat Intelligence Lookup for '{0}'."
+)
+ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY = (
+    "Successfully retrieved list of reports for analysis from history '{0}'."
+)
 ANYRUN_SUCCESS_GET_REPORT = "Successfully retrieved report for analysis: {}."
 ANYRUN_SUCCESS_GET_IOC = "Successfully retrieved IoC report for analysis: {}."
 ANYRUN_SUCCESS_DETONATE_URL = "Successfully detonated URL: {}."
 ANYRUN_SUCCESS_DETONATE_FILE = "Successfully detonated file with the vault ID : {}."
-ANYRUN_SUCCESS_GET_INTELLIGENCE = "Successfully retrieved threat information via Threat Intelligence Lookup for query '{0}'."
+ANYRUN_SUCCESS_GET_INTELLIGENCE = (
+    "Successfully retrieved threat information via Threat Intelligence Lookup for query '{0}'."
+)
 ANYRUN_SUCCESS_DELETE_ANALYSIS = "Successfully deleted analysis: {}."
 ANYRUN_SUCCESS_DOWNLOAD_PCAP = "Successfully downloaded PCAP file for analysis: {}."
 ANYRUN_SUCCESS_GET_ANALYSIS_VERDICT = "Successfully retrieved verdict for analysis: {}."
