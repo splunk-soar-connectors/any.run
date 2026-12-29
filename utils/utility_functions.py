@@ -80,7 +80,7 @@ def save_file(
         extension = file_format
 
     filename = (
-        f"ANYRUN_REPORT_{analysis_id}_{datetime.now().strftime(f'%Y-%m-%d_%H:%M:%S')!s}.{extension}"
+        f"ANYRUN_REPORT_{analysis_id}_{datetime.now().strftime('%Y-%m-%d_%H:%M:%S')!s}.{extension}"
     )
     filepath = os.path.join(vault_path, filename)
 

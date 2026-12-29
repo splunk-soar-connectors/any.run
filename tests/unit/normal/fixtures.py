@@ -21,7 +21,6 @@ import pytest
 
 from tests.unit.base import DEFAULT_TASK_ID, DEFAULT_VAULT_ID
 
-
 __all__ = [
     "test_connectivity",
     "test_delete_submission",

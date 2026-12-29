@@ -19,7 +19,6 @@ from dotenv import load_dotenv
 
 from tests.utils import setup_connector
 
-
 load_dotenv()
 connector, session_id = setup_connector(os.getenv("LOGIN"), os.getenv("PASSWORD"))
 api_key = os.getenv("API_KEY")

@@ -13,7 +13,7 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
-VERSION = f"Splunk_SOAR:2.1.0"
+VERSION = "Splunk_SOAR:2.1.0"
 # Action IDs
 ACTION_ID_ANYRUN_TEST_CONNECTIVITY = "test_connectivity"
 ACTION_ID_ANYRUN_GET_ANALYSIS_VERDICT = "get_analysis_verdict"

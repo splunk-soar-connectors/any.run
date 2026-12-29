@@ -474,11 +474,10 @@ class AnyRunConnector(BaseConnector):
             # Making an API call
             self.save_progress(f"Detonating file with vault ID: {vault_id}")
 
-            with sandbox:
-                with open(file_path, "rb") as file:
-                    analysis_id = sandbox.run_file_analysis(
-                        file_content=file.read(), filename=filename, **param
-                    )
+            with sandbox, open(file_path, "rb") as file:
+                analysis_id = sandbox.run_file_analysis(
+                    file_content=file.read(), filename=filename, **param
+                )
 
             self.save_progress(ANYRUN_SUCCESS_DETONATE_FILE.format(vault_id))
 

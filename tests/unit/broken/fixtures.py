@@ -19,7 +19,6 @@ import json
 
 import pytest
 
-
 __all__ = [
     "test_broken_detonate_file",
     "test_broken_detonate_url",
