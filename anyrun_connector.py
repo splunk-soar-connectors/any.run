@@ -36,7 +36,7 @@ from anyrun.connectors.sandbox.operation_systems import (
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from anyrun_consts import *
+import anyrun_consts as consts
 from utils.utility_functions import convert_iocs_to_soar_format, save_file
 
 
@@ -86,11 +86,11 @@ class AnyRunConnector(BaseConnector):
                     tasks = [task for task in tasks if entity_value in task.get("name", {})]
 
             action_result.add_data({"tasks": tasks})
-            self.save_progress(ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY.format(entity_value))
+            self.save_progress(consts.ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY.format(entity_value))
 
             return action_result.set_status(
                 phantom.APP_SUCCESS,
-                ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY.format(entity_value),
+                consts.ANYRUN_SUCCESS_SEARCH_ANALYSIS_HISTORY.format(entity_value),
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -177,7 +177,7 @@ class AnyRunConnector(BaseConnector):
                 )
 
             action_data["last_modified"] = response.get("summary", {}).get("lastSeen")
-            action_data["verdict"] = VERDICT_RESOLVER.get(
+            action_data["verdict"] = consts.VERDICT_RESOLVER.get(
                 response.get("summary", {}).get("threatLevel", 0), "No info"
             )
             action_data["lookup_url"] = (
@@ -192,9 +192,9 @@ class AnyRunConnector(BaseConnector):
 
             action_result.add_data(action_data)
 
-            self.save_progress(ANYRUN_SUCCESS_GET_REPUTATION.format(entity_value))
+            self.save_progress(consts.ANYRUN_SUCCESS_GET_REPUTATION.format(entity_value))
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_GET_REPUTATION.format(entity_value)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_GET_REPUTATION.format(entity_value)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -224,7 +224,7 @@ class AnyRunConnector(BaseConnector):
             with self._windows_sandbox as sandbox:
                 sandbox.check_authorization()
 
-            self.save_progress(ANYRUN_SUCCESS_TEST_CONNECTIVITY)
+            self.save_progress(consts.ANYRUN_SUCCESS_TEST_CONNECTIVITY)
             return action_result.set_status(phantom.APP_SUCCESS)
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -285,9 +285,9 @@ class AnyRunConnector(BaseConnector):
                 }
             )
 
-            self.save_progress(ANYRUN_SUCCESS_GET_REPORT.format(analysis_id))
+            self.save_progress(consts.ANYRUN_SUCCESS_GET_REPORT.format(analysis_id))
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_GET_REPORT.format(analysis_id)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_GET_REPORT.format(analysis_id)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -331,7 +331,7 @@ class AnyRunConnector(BaseConnector):
                     phantom.APP_ERROR, "Malicious or Suspicious IOCs not found"
                 )
 
-            self.save_progress(ANYRUN_SUCCESS_GET_IOC.format(analysis_id))
+            self.save_progress(consts.ANYRUN_SUCCESS_GET_IOC.format(analysis_id))
 
             if converted_iocs:
                 self.save_artifacts(converted_iocs)
@@ -372,7 +372,7 @@ class AnyRunConnector(BaseConnector):
             )
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_GET_IOC.format(analysis_id)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_GET_IOC.format(analysis_id)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -404,7 +404,7 @@ class AnyRunConnector(BaseConnector):
             with sandbox:
                 analysis_id = sandbox.run_url_analysis(**param)
 
-            self.save_progress(ANYRUN_SUCCESS_DETONATE_URL.format(param["obj_url"]))
+            self.save_progress(consts.ANYRUN_SUCCESS_DETONATE_URL.format(param["obj_url"]))
 
             action_result.add_data(
                 {
@@ -415,7 +415,7 @@ class AnyRunConnector(BaseConnector):
             )
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_DETONATE_URL.format(param["obj_url"])
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_DETONATE_URL.format(param["obj_url"])
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -449,17 +449,19 @@ class AnyRunConnector(BaseConnector):
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "{}. {}".format(
-                        ANYRUN_UNABLE_TO_FETCH_FILE_ERROR.format("vault meta info", vault_id),
+                        consts.ANYRUN_UNABLE_TO_FETCH_FILE_ERROR.format(
+                            "vault meta info", vault_id
+                        ),
                         error_message,
                     ),
                 )
 
             if len(vault_meta_info) >= 1:
-                self.save_progress(ANYRUN_VAULT_MULTIPLE_FILES_ERROR.format(vault_id))
+                self.save_progress(consts.ANYRUN_VAULT_MULTIPLE_FILES_ERROR.format(vault_id))
             else:
-                self.save_progress(ANYRUN_VAULT_NO_FILES_ERROR.format(vault_id))
+                self.save_progress(consts.ANYRUN_VAULT_NO_FILES_ERROR.format(vault_id))
                 return action_result.set_status(
-                    phantom.APP_ERROR, ANYRUN_VAULT_NO_FILES_ERROR.format(vault_id)
+                    phantom.APP_ERROR, consts.ANYRUN_VAULT_NO_FILES_ERROR.format(vault_id)
                 )
 
             file_path = vault_meta_info[0].get("path")
@@ -468,7 +470,7 @@ class AnyRunConnector(BaseConnector):
             if not file_path or not filename:
                 return action_result.set_status(
                     phantom.APP_ERROR,
-                    ANYRUN_UNABLE_TO_FETCH_FILE_ERROR.format("path", vault_id),
+                    consts.ANYRUN_UNABLE_TO_FETCH_FILE_ERROR.format("path", vault_id),
                 )
 
             # Making an API call
@@ -479,7 +481,7 @@ class AnyRunConnector(BaseConnector):
                     file_content=file.read(), filename=filename, **param
                 )
 
-            self.save_progress(ANYRUN_SUCCESS_DETONATE_FILE.format(vault_id))
+            self.save_progress(consts.ANYRUN_SUCCESS_DETONATE_FILE.format(vault_id))
 
             # Processing server response
             action_result.add_data(
@@ -492,7 +494,7 @@ class AnyRunConnector(BaseConnector):
             )
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_DETONATE_FILE.format(vault_id)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_DETONATE_FILE.format(vault_id)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -526,13 +528,15 @@ class AnyRunConnector(BaseConnector):
             with self._lookup as lookup:
                 report = lookup.get_intelligence(query=query, lookup_depth=lookup_depth)
 
-            self.save_progress(ANYRUN_SUCCESS_GET_INTELLIGENCE.format(query))
+            self.save_progress(consts.ANYRUN_SUCCESS_GET_INTELLIGENCE.format(query))
 
             vault_id, filename = save_file(
                 self.get_container_id(), report, "anyrun_ti_lookup", "summary"
             )
 
-            verdict = VERDICT_RESOLVER.get(report.get("summary", {}).get("threatLevel"), "No info")
+            verdict = consts.VERDICT_RESOLVER.get(
+                report.get("summary", {}).get("threatLevel"), "No info"
+            )
 
             lookup_url = (
                 "https://intelligence.any.run/analysis/lookup#{%22query%22:%22"
@@ -552,7 +556,7 @@ class AnyRunConnector(BaseConnector):
             )
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_GET_INTELLIGENCE.format(query)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_GET_INTELLIGENCE.format(query)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -583,7 +587,7 @@ class AnyRunConnector(BaseConnector):
             action_result.add_data({"vault_id": vault_id, "report_name": report_name})
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_DOWNLOAD_PCAP.format(analysis_id)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_DOWNLOAD_PCAP.format(analysis_id)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -607,12 +611,12 @@ class AnyRunConnector(BaseConnector):
             with self._windows_sandbox as sandbox:
                 sandbox.delete_task(analysis_id)
 
-            self.save_progress(ANYRUN_SUCCESS_DELETE_ANALYSIS.format(analysis_id))
+            self.save_progress(consts.ANYRUN_SUCCESS_DELETE_ANALYSIS.format(analysis_id))
 
             action_result.add_data({"status": "Analysis deleted successfully."})
 
             return action_result.set_status(
-                phantom.APP_SUCCESS, ANYRUN_SUCCESS_DELETE_ANALYSIS.format(analysis_id)
+                phantom.APP_SUCCESS, consts.ANYRUN_SUCCESS_DELETE_ANALYSIS.format(analysis_id)
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -654,10 +658,10 @@ class AnyRunConnector(BaseConnector):
                 }
             )
 
-            self.save_progress(ANYRUN_SUCCESS_GET_ANALYSIS_VERDICT.format(analysis_id))
+            self.save_progress(consts.ANYRUN_SUCCESS_GET_ANALYSIS_VERDICT.format(analysis_id))
             return action_result.set_status(
                 phantom.APP_SUCCESS,
-                ANYRUN_SUCCESS_GET_ANALYSIS_VERDICT.format(analysis_id),
+                consts.ANYRUN_SUCCESS_GET_ANALYSIS_VERDICT.format(analysis_id),
             )
 
         except RunTimeException as error:  # pylint: disable=broad-exception-caught
@@ -682,44 +686,44 @@ class AnyRunConnector(BaseConnector):
 
         self.debug_print("action_id", self.get_action_identifier())
 
-        if action_id == ACTION_ID_ANYRUN_SEARCH_ANALYSIS_HISTORY:
+        if action_id == consts.ACTION_ID_ANYRUN_SEARCH_ANALYSIS_HISTORY:
             ret_val = self._handle_get_history(param)
-        elif action_id == ACTION_ID_ANYRUN_GET_REPUTATION:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_REPUTATION:
             ret_val = self._handle_get_reputation(param)
-        elif action_id == ACTION_ID_ANYRUN_GET_REPORT:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_REPORT:
             ret_val = self._handle_get_report(param)
-        elif action_id == ACTION_ID_ANYRUN_GET_REPORT_STIX:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_REPORT_STIX:
             ret_val = self._handle_get_report(param, report_format="stix")
-        elif action_id == ACTION_ID_ANYRUN_GET_REPORT_HTML:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_REPORT_HTML:
             ret_val = self._handle_get_report(param, report_format="html")
-        elif action_id == ACTION_ID_ANYRUN_GET_REPORT_MISP:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_REPORT_MISP:
             ret_val = self._handle_get_report(param, report_format="misp")
-        elif action_id == ACTION_ID_ANYRUN_GET_IOC:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_IOC:
             ret_val = self._handle_get_ioc(param)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_URL_ANDROID:
-            if ANYRUN_BROWSER_PARAM in param:
-                param.pop(ANYRUN_BROWSER_PARAM)
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_URL_ANDROID:
+            if consts.ANYRUN_BROWSER_PARAM in param:
+                param.pop(consts.ANYRUN_BROWSER_PARAM)
 
             ret_val = self._handle_detonate_url(param, self._android_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_URL_LINUX:
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_URL_LINUX:
             ret_val = self._handle_detonate_url(param, self._linux_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_URL_WINDOWS:
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_URL_WINDOWS:
             ret_val = self._handle_detonate_url(param, self._windows_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_FILE_ANDROID:
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_FILE_ANDROID:
             ret_val = self._handle_detonate_file(param, self._android_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_FILE_LINUX:
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_FILE_LINUX:
             ret_val = self._handle_detonate_file(param, self._linux_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_DETONATE_FILE_WINDOWS:
+        elif action_id == consts.ACTION_ID_ANYRUN_DETONATE_FILE_WINDOWS:
             ret_val = self._handle_detonate_file(param, self._windows_sandbox)
-        elif action_id == ACTION_ID_ANYRUN_GET_INTELLIGENCE:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_INTELLIGENCE:
             ret_val = self._handle_get_intelligence(param)
-        elif action_id == ACTION_ID_ANYRUN_TEST_CONNECTIVITY:
+        elif action_id == consts.ACTION_ID_ANYRUN_TEST_CONNECTIVITY:
             ret_val = self._handle_test_connectivity(param)
-        elif action_id == ACTION_ID_ANYRUN_DELETE_ANALYSIS:
+        elif action_id == consts.ACTION_ID_ANYRUN_DELETE_ANALYSIS:
             ret_val = self._handle_delete_analysis(param)
-        elif action_id == ACTION_ID_ANYRUN_DOWNLOAD_PCAP:
+        elif action_id == consts.ACTION_ID_ANYRUN_DOWNLOAD_PCAP:
             ret_val = self._handle_download_pcap(param)
-        elif action_id == ACTION_ID_ANYRUN_GET_ANALYSIS_VERDICT:
+        elif action_id == consts.ACTION_ID_ANYRUN_GET_ANALYSIS_VERDICT:
             ret_val = self._handle_get_analysis_verdict(param)
 
         return ret_val
@@ -752,7 +756,7 @@ class AnyRunConnector(BaseConnector):
 
         generic_anyrun_parameters = {
             "api_key": self._api_key,
-            "integration": VERSION,
+            "integration": consts.VERSION,
             "timeout": self._timeout,
             "verify_ssl": self._verify_server_cert,
         }
