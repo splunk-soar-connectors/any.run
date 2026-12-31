@@ -56,7 +56,7 @@ class TestConnector:
         in_json = json.loads(test_get_domain_reputation)
         ret_val = runner._execute_action(in_json)
 
-        summary = ret_val.get("result_summary")
+        _summary = ret_val.get("result_summary")
 
         res = ret_val.get("result_data", {})
         for result in res:
