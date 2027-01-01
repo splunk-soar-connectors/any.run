@@ -1,4 +1,4 @@
-# File: anyrun_consts.py
+# This source file is anyrun_consts.py.
 #
 # Copyright (c) ANYRUN FZCO, 2025-2026
 #
@@ -24,11 +24,9 @@ ACTION_ID_ANYRUN_GET_REPORT_MISP = "get_report_misp"
 ACTION_ID_ANYRUN_GET_REPORT_HTML = "get_report_html"
 ACTION_ID_ANYRUN_GET_IOC = "get_ioc"
 ACTION_ID_ANYRUN_SEARCH_ANALYSIS_HISTORY = "search_analysis_history"
-# ACTION_ID_ANYRUN_DETONATE_URL = "detonate_url"
 ACTION_ID_ANYRUN_DETONATE_URL_ANDROID = "detonate_url_android"
 ACTION_ID_ANYRUN_DETONATE_URL_LINUX = "detonate_url_linux"
 ACTION_ID_ANYRUN_DETONATE_URL_WINDOWS = "detonate_url_windows"
-# ACTION_ID_ANYRUN_DETONATE_FILE = "detonate_file"
 ACTION_ID_ANYRUN_DETONATE_FILE_ANDROID = "detonate_file_android"
 ACTION_ID_ANYRUN_DETONATE_FILE_LINUX = "detonate_file_linux"
 ACTION_ID_ANYRUN_DETONATE_FILE_WINDOWS = "detonate_file_windows"

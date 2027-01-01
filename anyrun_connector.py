@@ -1,4 +1,4 @@
-# File: anyrun_connector.py
+# This source file is anyrun_connector.py.
 #
 # Copyright (c) ANYRUN FZCO, 2025-2026
 #
@@ -742,10 +742,8 @@ class AnyRunConnector(BaseConnector):
         # Access values in asset config by the name
 
         # Required values can be accessed directly
-        # required_config_name = config['required_config_name']
 
         # Optional values should use the .get() function
-        # optional_config_name = config.get('optional_config_name')
 
         self._api_key = config.get("anyrun_api_key")
         self._timeout = config.get("anyrun_timeout")
